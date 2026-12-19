@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "R-014",
+      "match": [
+        "minimum",
+        "cgpa"
+      ]
+    },
+    {
+      "id": "R-021",
+      "match": [
+        "criteria",
+        "final"
+      ]
+    },
+    {
+      "id": "R-032",
+      "match": [
+        "no active backlogs"
+      ]
+    },
+    {
+      "id": "R-033",
+      "match": [
+        "zero backlogs"
+      ]
+    },
+    {
+      "id": "R-040",
+      "match": [
+        "wrong student"
+      ]
+    },
+    {
+      "id": "R-041",
+      "match": [
+        "wrong drive"
+      ]
+    }
+  ],
+  "llm_triggers": [
+    "does not resolve backlog status",
+    "records conflict on GPA",
+    "conflict on active backlog status",
+    "no authoritative eligibility threshold",
+    "no verified student GPA",
+    "conflict at the same authority rank"
+  ]
+}
