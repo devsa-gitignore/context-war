@@ -36,3 +36,4 @@ backend/logs/
 # plan execution scratch
 .superpowers/
 !.env.example
+backend/eval/proposals.json
