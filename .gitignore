@@ -37,3 +37,4 @@ backend/logs/
 .superpowers/
 !.env.example
 backend/eval/proposals.json
+.venv-win

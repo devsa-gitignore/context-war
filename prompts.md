@@ -79,5 +79,3 @@ Design a web dashboard UI for **"Context War"** — a campus placement eligibili
 | L4 · Pruner | Pure Python | Dedupe, strip unknown IDs, drop superseded (unless delta base), disqualifier short-circuit, preserve conflict pairs, exact F1-saved calculation. |
 | Eval & Distillation | `pytest` + `eval/run_eval.py` + `eval/distill.py` | Exact contest scoring (`40 + 60 × F1`) on paired single-fact flips + negation/0-regression gate before promoting rules into `patterns.json`. |
 | Packaging | `uv` (or `pip`) + `Dockerfile` | Single lightweight container for deployment/judging. |
-
-
