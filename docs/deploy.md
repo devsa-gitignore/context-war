@@ -35,7 +35,7 @@ Before relying on the LLM fallback, open each provider's pricing page and confir
 2. Environment variables:
    - `CONTEXT_WAR_API_URL` = `https://<your-user>-<your-space>.hf.space`
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (see section 3)
-3. Deploy. `vercel.json` adds a cron that pings `/api/health` every 10 minutes so the Space does not go to sleep. (Vercel's Hobby plan may limit cron frequency; if it rejects the schedule, use a free external pinger such as a GitHub Actions schedule or cron-job.org against `/api/health`.)
+3. Deploy. `vercel.json` adds a daily cron that pings `/api/health`. A free Space sleeps only after a long idle period (about 48 hours at the time of writing), so one ping a day keeps it awake, and Vercel's free Hobby plan allows daily crons. On the judging day, call `/api/health` once beforehand so the first graded request does not wait for a cold start.
 4. Check the graded URL:
 
    ```powershell
