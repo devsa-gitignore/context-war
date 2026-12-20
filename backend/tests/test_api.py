@@ -26,3 +26,18 @@ def test_trace_endpoint_returns_audit_for_every_document(client, demo):
 
 def test_health(client):
     assert client.get("/health").json()["status"] == "ok"
+
+
+def test_eval_latest_shape(client, tmp_path, monkeypatch):
+    from app import main
+    monkeypatch.setattr(main, "RESULTS_DIR", tmp_path)
+    assert client.get("/api/eval/latest").json() == {"totals": None, "cases": [], "history": []}
+    (tmp_path / "latest.json").write_text('{"run_at": "x", "totals": {"cases": 1}, "cases": [{"name": "a"}]}', encoding="utf-8")
+    (tmp_path / "history.jsonl").write_text('{"run_at": "x", "mean_score": 100}\n', encoding="utf-8")
+    body = client.get("/api/eval/latest").json()
+    assert body["totals"] == {"cases": 1} and body["cases"] == [{"name": "a"}] and body["history"] == [{"run_at": "x", "mean_score": 100}]
+
+
+def test_rules_endpoint(client):
+    body = client.get("/api/rules").json()
+    assert "cgpa" in body["fields"] and "draft" in body["cues"] and "distilled" in body
