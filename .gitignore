@@ -32,3 +32,6 @@ __pycache__/
 backend/.venv/
 backend/logs/
 .pytest_cache/
+
+# plan execution scratch
+.superpowers/

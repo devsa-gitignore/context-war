@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse
 
-from .pipeline import evaluate, reload_patterns
-from .schemas import ContextWarRequest
+from .contract import CaseRequest
+from .engine.pipeline import evaluate_case
 
 app = FastAPI(
     title="Context War API",
-    version="1.0.0",
-    description="Deterministic evidence filtering, policy resolution, and minimal-proof trace API.",
+    version="2.0.0",
+    description="Decides placement eligibility from a packet of records and cites the minimal proof.",
 )
 
 
@@ -19,19 +18,12 @@ async def health() -> dict[str, str]:
 
 
 @app.post("/api/context-war")
-async def context_war(request: ContextWarRequest) -> JSONResponse:
-    result = await evaluate(request, trace=False)
-    return JSONResponse(result)
+async def context_war(request: CaseRequest) -> dict:
+    result = await evaluate_case(request, trace=False)
+    return result.model_dump(include={"case_id", "decision", "evidence"})
 
 
 @app.post("/api/context-war/trace")
-async def context_war_trace(request: ContextWarRequest) -> JSONResponse:
-    result = await evaluate(request, trace=True)
-    return JSONResponse(result)
-
-
-@app.post("/admin/reload-patterns")
-async def reload_rule_patterns() -> dict[str, int]:
-    """Reload the read-only-on-request rules file after an offline distillation run."""
-    patterns = reload_patterns()
-    return {"rules": len(patterns.get("rules", []))}
+async def context_war_trace(request: CaseRequest) -> dict:
+    result = await evaluate_case(request, trace=True)
+    return result.model_dump(mode="json")
