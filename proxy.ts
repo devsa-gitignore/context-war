@@ -7,7 +7,7 @@ export function isProtected(pathname: string) {
   return pathname === '/app' || pathname.startsWith('/app/')
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   if (!isProtected(request.nextUrl.pathname)) return NextResponse.next()
   const toLogin = () => {
     const url = request.nextUrl.clone()

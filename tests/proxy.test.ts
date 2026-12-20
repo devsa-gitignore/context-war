@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { config, isProtected } from '@/middleware'
+import { config, isProtected } from '@/proxy'
 
 describe('auth middleware scope', () => {
   it('guards only the signed-in workspace', () => {
