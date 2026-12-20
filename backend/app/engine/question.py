@@ -25,9 +25,9 @@ _SUBJECT_PATTERNS = (
     rf"(?:^|[,;(]\s*)(?P<n>{_NAME})\s*[:\-–]",
     rf"(?P<n>{_NAME})['’]s\b",
     rf"\b(?i:student)\s*(?i:name)?\s*[:\-–]?\s*(?P<n>{_NAME})",
-    rf"\b(?i:for|of|about|regarding)\s+(?P<n>{_NAME})\s*[:,(\-–]",
+    rf"\b(?i:for|of|about|regarding)\s+(?P<n>{_NAME})\s*(?:[:,(\-–.]|$)",
     rf"\b(?:for|of|about|regarding)\s+(?P<n>{_NAME})\s+(?:has|had|is|was|holds|cleared|scored|got|secured)\b",
-    rf"^(?P<n>{_NAME})\s+(?:has|had|is|was|holds|cleared|scored|got|secured)\b",
+    rf"(?:^|[:,;]\s*)(?P<n>{_NAME})\s+(?:has|had|is|was|holds|cleared|scored|got|secured)\b",
 )
 
 

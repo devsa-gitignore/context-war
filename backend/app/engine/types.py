@@ -45,6 +45,7 @@ class Claim:
     origin: Literal["rules", "llm"] = "rules"
     mentions_target: bool = False
     injection: bool = False
+    year: int | None = None
 
 
 @dataclass(frozen=True)

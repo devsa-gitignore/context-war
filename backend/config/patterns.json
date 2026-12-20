@@ -15,7 +15,7 @@
     "draft": ["\\(draft\\)", "\\bdraft\\b", "tentative", "proposed", "for discussion"],
     "archived": ["archived", "previous year", "last year", "\\bold\\b", "outdated", "superseded", "no longer (?:valid|applies|in force)"],
     "official_issuer": ["official", "transcript", "exam(?:ination)? cell", "registrar", "placement office", "controller of examinations", "academic section", "t&p cell", "tpo", "training and placement", "marksheet", "grade card", "record"],
-    "informal_issuer": ["message from", "\\bsenior\\b", "\\bfriend\\b", "whatsapp", "\\bheard\\b", "rumou?r", "forwarded", "group chat", "someone said", "telegram", "\\bclassmate\\b", "unverified", "social media", "\\bpost\\b"],
+    "informal_issuer": ["message from (?:a |an |my |some |one )?(?:senior|friend|classmate|alumn\\w*|student|batchmate|peer)", "\\bsenior\\b", "\\bfriend\\b", "whatsapp", "\\bheard\\b", "rumou?r", "forwarded", "group chat", "someone said", "telegram", "\\bclassmate\\b", "unverified", "social media", "\\bpost\\b"],
     "correction": ["correction", "corrected", "erratum", "revised", "re-?evaluation", "amend(?:ed|ment)", "supersedes", "replaces", "updated record", "rectified"],
     "waiver": ["waiver", "waived", "exempt(?:ed|ion)?", "relaxation", "relaxed for"],
     "pending": ["pending", "awaited", "not yet (?:declared|published|released|available)", "under review", "withheld", "yet to be (?:declared|published|released)"],
