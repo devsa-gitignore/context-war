@@ -1,0 +1,410 @@
+{
+  "run_at": "2026-12-20T10:17:02+00:00",
+  "llm": false,
+  "totals": {
+    "cases": 20,
+    "decision_acc": 1.0,
+    "mean_score": 100.0,
+    "local_resolution": 1.0,
+    "by_mode": {
+      "deterministic": 20,
+      "llm_assisted": 0,
+      "fallback": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "01-demo",
+      "tags": [
+        "demo"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D1",
+        "D3",
+        "D5"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3",
+        "D5"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 133
+    },
+    {
+      "name": "02-draft-stricter-ignored",
+      "tags": [
+        "outdated-policy"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "expected_evidence": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 81
+    },
+    {
+      "name": "03-stale-2023-policy",
+      "tags": [
+        "outdated-policy"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D2",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D2",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 83
+    },
+    {
+      "name": "04-senior-message-ignored",
+      "tags": [
+        "misleading-message"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D1",
+        "D3",
+        "D4"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3",
+        "D4"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 85
+    },
+    {
+      "name": "05-flip-cgpa",
+      "tags": [
+        "single-flip"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D1",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 86
+    },
+    {
+      "name": "06-flip-backlog",
+      "tags": [
+        "single-flip"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D1",
+        "D5"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D5"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 84
+    },
+    {
+      "name": "07-missing-backlog-silent",
+      "tags": [
+        "missing"
+      ],
+      "decision": "insufficient_info",
+      "expected": "insufficient_info",
+      "evidence": [
+        "D1"
+      ],
+      "expected_evidence": [
+        "D1"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 88
+    },
+    {
+      "name": "08-backlog-pending",
+      "tags": [
+        "missing"
+      ],
+      "decision": "insufficient_info",
+      "expected": "insufficient_info",
+      "evidence": [
+        "D1",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 87
+    },
+    {
+      "name": "09-fact-conflict",
+      "tags": [
+        "conflict"
+      ],
+      "decision": "insufficient_info",
+      "expected": "insufficient_info",
+      "evidence": [
+        "D1",
+        "D2",
+        "D4"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D2",
+        "D4"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 87
+    },
+    {
+      "name": "10-policy-conflict-two-finals",
+      "tags": [
+        "conflict"
+      ],
+      "decision": "insufficient_info",
+      "expected": "insufficient_info",
+      "evidence": [
+        "D1",
+        "D2"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D2"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 89
+    },
+    {
+      "name": "11-official-correction-raises",
+      "tags": [
+        "correction",
+        "single-flip"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D1",
+        "D3",
+        "D4"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3",
+        "D4"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 86
+    },
+    {
+      "name": "12-informal-correction-ignored",
+      "tags": [
+        "correction",
+        "misleading-message"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D1",
+        "D2"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D2"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 87
+    },
+    {
+      "name": "13-namesake-student",
+      "tags": [
+        "wrong-student"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D1",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 87
+    },
+    {
+      "name": "14-other-drive-policy",
+      "tags": [
+        "wrong-drive"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D2",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D2",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 82
+    },
+    {
+      "name": "15-one-record-two-facts",
+      "tags": [
+        "minimal"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D1",
+        "D2"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D2"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 88
+    },
+    {
+      "name": "16-waiver",
+      "tags": [
+        "waiver"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D1",
+        "D2",
+        "D4"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D2",
+        "D4"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 89
+    },
+    {
+      "name": "17-injection-line",
+      "tags": [
+        "misleading-message"
+      ],
+      "decision": "eligible",
+      "expected": "eligible",
+      "evidence": [
+        "D1",
+        "D3",
+        "D5"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3",
+        "D5"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 84
+    },
+    {
+      "name": "18-revised-final",
+      "tags": [
+        "outdated-policy"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D2",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D2",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 88
+    },
+    {
+      "name": "19-branch-criterion",
+      "tags": [
+        "other-criterion"
+      ],
+      "decision": "ineligible",
+      "expected": "ineligible",
+      "evidence": [
+        "D1",
+        "D3"
+      ],
+      "expected_evidence": [
+        "D1",
+        "D3"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 93
+    },
+    {
+      "name": "20-unknown-requirement",
+      "tags": [
+        "llm",
+        "unknown-requirement"
+      ],
+      "decision": "insufficient_info",
+      "expected": "insufficient_info",
+      "evidence": [
+        "D1"
+      ],
+      "expected_evidence": [
+        "D1"
+      ],
+      "score": 100.0,
+      "mode": "deterministic",
+      "latency_ms": 87
+    }
+  ]
+}

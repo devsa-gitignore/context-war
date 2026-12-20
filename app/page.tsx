@@ -1,5 +1,5 @@
-import { ContextWarDashboard } from '@/components/context-war-dashboard'
+import { redirect } from 'next/navigation'
 
 export default function Page() {
-  return <ContextWarDashboard />
+  redirect('/app/run')
 }

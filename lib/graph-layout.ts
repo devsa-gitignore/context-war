@@ -70,7 +70,9 @@ export function buildGraph(trace: CaseTrace, request: CaseRequest, options: { sh
   }
   for (const a of visible) {
     const by = a.reason.match(/(?:superseded|replaced) by ([\w-]+)/i)
+    const currentPolicy = visible.find((p) => p.kind === 'policy' && p.status === 'cited')
     if (a.status === 'superseded' && by) add(a.id, by[1], 'supersedes')
+    else if (a.status === 'superseded' && a.kind === 'policy' && currentPolicy) add(a.id, currentPolicy.id, 'supersedes')
     for (const claim of a.claims) {
       const pointer = claim.match(/^supersedes ([\w-]+)$/)
       if (pointer) add(a.id, pointer[1], a.kind === 'correction' ? 'corrects' : 'supersedes')
