@@ -1,0 +1,103 @@
+{
+ "request": {
+  "case_id": "CW-001",
+  "question": "Does Asha qualify for the Nexa drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+   },
+   {
+    "id": "D2",
+    "text": "Nexa drive policy (draft): CGPA of at least 7.5."
+   },
+   {
+    "id": "D3",
+    "text": "Official transcript, Asha: CGPA 7.2."
+   },
+   {
+    "id": "D4",
+    "text": "Message from a senior: Nexa now needs a CGPA of 8.0."
+   },
+   {
+    "id": "D5",
+    "text": "Exam cell record, Asha: no active backlogs."
+   }
+  ]
+ },
+ "trace": {
+  "case_id": "CW-001",
+  "decision": "eligible",
+  "evidence": [
+   "D1",
+   "D3",
+   "D5"
+  ],
+  "mode": "deterministic",
+  "latency_ms": 56,
+  "llm": null,
+  "steps": [
+   "Question is about Asha for Nexa.",
+   "Using D1 as the final policy (2 requirement(s)).",
+   "Every requirement is proven met."
+  ],
+  "audit": [
+   {
+    "id": "D1",
+    "status": "cited",
+    "kind": "policy",
+    "rank": 3,
+    "reason": "current final policy",
+    "claims": [
+     "cgpa >= 7.0",
+     "active_backlogs <= 0.0"
+    ]
+   },
+   {
+    "id": "D2",
+    "status": "superseded",
+    "kind": "policy",
+    "rank": 2,
+    "reason": "superseded by D1 (final)",
+    "claims": [
+     "cgpa >= 7.5"
+    ]
+   },
+   {
+    "id": "D3",
+    "status": "cited",
+    "kind": "student_record",
+    "rank": 3,
+    "reason": "proves a requirement is met",
+    "claims": [
+     "cgpa = 7.2"
+    ]
+   },
+   {
+    "id": "D4",
+    "status": "unverified",
+    "kind": "message",
+    "rank": 1,
+    "reason": "informal source; cannot override official records",
+    "claims": [
+     "cgpa >= 8.0",
+     "cgpa = 8.0"
+    ]
+   },
+   {
+    "id": "D5",
+    "status": "cited",
+    "kind": "student_record",
+    "rank": 3,
+    "reason": "proves a requirement is met",
+    "claims": [
+     "active_backlogs = 0.0"
+    ]
+   }
+  ],
+  "target": {
+   "student": "Asha",
+   "drive": "Nexa"
+  }
+ }
+}
