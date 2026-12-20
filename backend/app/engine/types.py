@@ -46,12 +46,14 @@ class Claim:
     mentions_target: bool = False
     injection: bool = False
     year: int | None = None
+    revision: bool = False
 
 
 @dataclass(frozen=True)
 class Target:
     student: str | None
     drive: str | None
+    strict: bool = False
 
 
 @dataclass
