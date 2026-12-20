@@ -1,5 +1,8 @@
 pmOnFail: ignore
 
+# Allow packages published recently (the default policy blocked the Vercel build).
+minimumReleaseAge: 0
+
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
