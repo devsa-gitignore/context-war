@@ -1,0 +1,16 @@
+{
+  "_note": "Permanent free tiers only. Before relying on a provider, confirm on its own pricing page that the free tier is still permanent and card-free, and that the model id below still exists. Set enabled=false for any that changed.",
+  "hedge_after_s": 1.2,
+  "attempt_timeout_s": 2.5,
+  "providers": [
+    {"name": "groq", "base_url": "https://api.groq.com/openai/v1", "model": "openai/gpt-oss-20b", "key_env": "GROQ_API_KEY", "json_mode": true, "enabled": true, "daily_limit": 1000},
+    {"name": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-2.5-flash-lite", "key_env": "GEMINI_API_KEY", "json_mode": true, "enabled": true, "daily_limit": 1000},
+    {"name": "cerebras", "base_url": "https://api.cerebras.ai/v1", "model": "llama3.1-8b", "key_env": "CEREBRAS_API_KEY", "json_mode": true, "enabled": false, "daily_limit": 1000},
+    {"name": "openrouter", "base_url": "https://openrouter.ai/api/v1", "model": "meta-llama/llama-3.3-70b-instruct:free", "key_env": "OPENROUTER_API_KEY", "json_mode": true, "enabled": true, "daily_limit": 50},
+    {"name": "github", "base_url": "https://models.github.ai/inference", "model": "openai/gpt-4.1-mini", "key_env": "GITHUB_MODELS_TOKEN", "json_mode": true, "enabled": true, "daily_limit": 150},
+    {"name": "cloudflare", "base_url": "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "key_env": "CF_API_TOKEN", "json_mode": false, "enabled": true, "daily_limit": 300},
+    {"name": "mistral", "base_url": "https://api.mistral.ai/v1", "model": "mistral-small-latest", "key_env": "MISTRAL_API_KEY", "json_mode": true, "enabled": true, "daily_limit": 1000},
+    {"name": "sambanova", "base_url": "https://api.sambanova.ai/v1", "model": "Meta-Llama-3.3-70B-Instruct", "key_env": "SAMBANOVA_API_KEY", "json_mode": false, "enabled": true, "daily_limit": 400},
+    {"name": "cohere", "base_url": "https://api.cohere.ai/compatibility/v1", "model": "command-r7b-12-2024", "key_env": "COHERE_API_KEY", "json_mode": false, "enabled": true, "daily_limit": 30}
+  ]
+}

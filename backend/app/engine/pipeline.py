@@ -4,12 +4,15 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import os
 import time
+from pathlib import Path
 from collections import OrderedDict
 
 from ..contract import CaseRequest, CaseResponse, CaseTrace, DocAudit
 from .authority import rank, superseded_ids
 from .extract import extract
+from . import llm
 from .guard import guard
 from .question import parse_question, same_person
 from .solver import solve
@@ -83,6 +86,51 @@ def run_rules(req: CaseRequest) -> tuple[list[Claim], Target, Verdict]:
     return claims, target, solve(claims, target)
 
 
+FALLBACK_LOG = Path(__file__).resolve().parents[2] / "logs" / "fallback.jsonl"
+
+
+def _worth_sending(claim: Claim, target: Target) -> bool:
+    if claim.kind == "noise" and claim.confident:
+        return False
+    if claim.student and target.student and not same_person(claim.student, target.student):
+        return False
+    return True
+
+
+def merge_llm(claims: list[Claim], llm_claims: dict[str, Claim], target: Target) -> tuple[list[Claim], list[str]]:
+    merged, replaced = [], []
+    for claim in claims:
+        new = llm_claims.get(claim.doc_id)
+        found_something = new is not None and (new.criteria or new.facts or new.pending_fields or new.waived_fields)
+        if new is not None and (not claim.confident or (claim.kind == "noise" and found_something)):
+            new.mentions_target = claim.mentions_target
+            new.year = claim.year
+            if claim.kind == "policy" and new.kind == "policy":
+                new.unparsed = new.unparsed or ([] if len(new.criteria) > len(claim.criteria) else list(claim.unparsed))
+            merged.append(new)
+            replaced.append(claim.doc_id)
+        else:
+            merged.append(claim)
+    return merged, replaced
+
+
+def _log_fallback(req: CaseRequest, claims: list[Claim], merged: list[Claim], replaced: list[str], triggers: list[str]) -> None:
+    if os.environ.get("CONTEXT_WAR_LOG_FALLBACKS") != "1" or not replaced:
+        return
+    FALLBACK_LOG.parent.mkdir(parents=True, exist_ok=True)
+    texts = {d.id: d.text for d in req.documents}
+    before = {c.doc_id: c for c in claims}
+    after = {c.doc_id: c for c in merged}
+    qhash = hashlib.sha256(req.question.encode("utf-8")).hexdigest()[:12]
+    with FALLBACK_LOG.open("a", encoding="utf-8") as handle:
+        for doc_id in replaced:
+            handle.write(json.dumps({
+                "ts": int(time.time()), "question_hash": qhash, "doc_id": doc_id, "text": texts[doc_id],
+                "rule_claim": dataclasses.asdict(before[doc_id]), "llm_claim": dataclasses.asdict(after[doc_id]),
+                "triggers": triggers,
+            }, ensure_ascii=False, default=str) + "\n")
+
+
 async def evaluate_case(req: CaseRequest, *, trace: bool) -> CaseResponse | CaseTrace:
     started = time.perf_counter()
     request_ids = [d.id for d in req.documents]
@@ -97,6 +145,18 @@ async def evaluate_case(req: CaseRequest, *, trace: bool) -> CaseResponse | Case
     llm_info = None
     try:
         claims, target, verdict = run_rules(req)
+        if verdict.needs_llm and llm.available(llm.load_providers(), os.environ):
+            texts = {d.id: d.text for d in req.documents}
+            outgoing = [(c.doc_id, texts[c.doc_id]) for c in claims if _worth_sending(c, target)]
+            answer = await llm.llm_extract(outgoing, target)
+            llm_info = {"provider": answer.provider, "attempts": answer.attempts, "tokens": answer.tokens, "triggers": verdict.triggers}
+            if answer.claims:
+                merged, replaced = merge_llm(claims, answer.claims, target)
+                if replaced:
+                    _log_fallback(req, claims, merged, replaced, verdict.triggers)
+                    claims, verdict = merged, solve(merged, target)
+                    verdict.steps.append(f"Re-read {', '.join(replaced)} with {answer.provider}.")
+                    mode = "llm_assisted"
         decision, evidence = guard(verdict.decision, verdict.evidence, request_ids)
         steps = list(verdict.steps)
         audit = build_audit(claims, dataclasses.replace(verdict, decision=decision, evidence=evidence), target)
