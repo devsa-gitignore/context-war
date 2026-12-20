@@ -1,15 +1,16 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { ChevronDown, FileUp, Plus, RotateCcw, Trash2, X } from 'lucide-react'
+import { ChevronDown, FileUp, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react'
 import { MAX_DOCS, parsePastedText, parseUpload, renumber, validateCase } from '@/lib/case-input'
 import { useCase } from '@/lib/case-store'
+import { saveCase } from '@/lib/cases-repo'
 import type { CaseRequest, Decision, DraftDoc } from '@/lib/types'
 
 const ACCEPT = '.json,.txt,.md,.csv'
 
 export function CaseInputCard() {
-  const { request, setRequest, run, status, loadDemo, clear, expected, setExpected, mode, notify } = useCase()
+  const { request, setRequest, run, status, loadDemo, clear, expected, setExpected, mode, notify, trace } = useCase()
   const [tab, setTab] = useState<'records' | 'paste'>('records')
   const [paste, setPaste] = useState('')
   const [dragging, setDragging] = useState(false)
@@ -132,6 +133,10 @@ export function CaseInputCard() {
       <div className="input-actions">
         <button className="cancel-button" onClick={() => { clear(); setProblems([]) }}><X size={13} /> Clear</button>
         {mode === 'live' && <button className="cancel-button" onClick={() => { loadDemo(); setProblems([]) }}><RotateCcw size={13} /> Load demo</button>}
+        <button className="cancel-button" disabled={count === 0} onClick={async () => {
+          if (mode === 'demo') return notify('Demo mode: sign up to save cases.')
+          try { await saveCase(request, trace); notify(`Saved ${request.case_id}.`) } catch (e) { notify(e instanceof Error ? e.message : 'Could not save the case.') }
+        }}><Save size={13} /> Save case</button>
         <button className="modal-run run-case" disabled={status === 'running' || count > MAX_DOCS} onClick={submit}>
           {status === 'running' ? 'Running…' : 'Run case'} <span className="mono">Ctrl ↵</span>
         </button>

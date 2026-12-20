@@ -292,3 +292,11 @@ svg.rotate { transform: rotate(180deg); }
 @media (max-width: 560px) { .run-pair { grid-template-columns: 1fr; } .input-row { flex-direction: column; } .field-id { width: 100%; } .demo-banner { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .lattice-cells i, .ledger-drawer, .drawer-backdrop, .diff-strip, .toast-note { animation: none !important; } .lattice-cells i { background: var(--yellow); } }
 .graph-canvas .react-flow { color-scheme: light; --xy-background-color: #fbfaf8; --xy-background-pattern-color: #e3ded6; --xy-edge-label-background-color: #f7f4f0; --xy-controls-button-background-color: #ffffff; --xy-controls-button-color: #33343a; background: #fbfaf8; }
+.account { position: relative; }
+.account .avatar { cursor: pointer; }
+.account-menu { position: absolute; left: 46px; bottom: 0; width: 210px; padding: 8px; background: white; color: var(--charcoal); border: 1px solid #e6e1d9; border-radius: 12px; box-shadow: 0 10px 30px #1f202433; display: flex; flex-direction: column; gap: 6px; z-index: 30; }
+.account-email { font-size: 10px; color: #66645e; padding: 4px 6px; overflow: hidden; text-overflow: ellipsis; }
+.account-menu button { display: flex; align-items: center; gap: 7px; border: 0; background: #f7f4f0; border-radius: 8px; padding: 7px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
+.row-actions { display: flex; gap: 2px; justify-content: flex-end; }
+.cases-empty .folder-slot { height: 140px; display: grid; place-items: center; }
+.input-actions { flex-wrap: wrap; }
