@@ -93,12 +93,24 @@ def run_rules(req: CaseRequest) -> tuple[list[Claim], Target, Verdict]:
 FALLBACK_LOG = Path(__file__).resolve().parents[2] / "logs" / "fallback.jsonl"
 
 
-def _worth_sending(claim: Claim, target: Target) -> bool:
-    if claim.kind == "noise" and claim.confident:
-        return False
-    if claim.student and target.student and not same_person(claim.student, target.student):
-        return False
-    return True
+MAX_OUTGOING = 12
+
+
+def outgoing_ids(claims: list[Claim], target: Target, verdict: Verdict) -> list[str]:
+    """Only the records the rules could not settle, so the LLM call stays small and fast."""
+    no_policy = any("no final policy" in t for t in verdict.triggers)
+    unknown_target = any("could not be identified" in t for t in verdict.triggers)
+    chosen: list[str] = []
+    for claim in claims:
+        if claim.injection or claim.kind == "message":
+            continue
+        if claim.student and target.student and not matches_target(claim.student, target):
+            continue
+        unsettled = not claim.confident and claim.mentions_target
+        policy_gap = no_policy and claim.mentions_target and claim.kind in ("noise", "policy")
+        if unsettled or policy_gap or (unknown_target and claim.kind in ("policy", "noise") and not claim.confident):
+            chosen.append(claim.doc_id)
+    return chosen[:MAX_OUTGOING]
 
 
 def merge_llm(claims: list[Claim], llm_claims: dict[str, Claim], target: Target) -> tuple[list[Claim], list[str]]:
@@ -149,9 +161,9 @@ async def evaluate_case(req: CaseRequest, *, trace: bool) -> CaseResponse | Case
     llm_info = None
     try:
         claims, target, verdict = run_rules(req)
-        if verdict.needs_llm and llm.available(llm.load_providers(), os.environ):
+        if verdict.needs_llm and llm.available(llm.load_providers(), os.environ) and outgoing_ids(claims, target, verdict):
             texts = {d.id: d.text for d in req.documents}
-            outgoing = [(c.doc_id, texts[c.doc_id]) for c in claims if _worth_sending(c, target)]
+            outgoing = [(i, texts[i]) for i in outgoing_ids(claims, target, verdict)]
             answer = await llm.llm_extract(outgoing, target)
             llm_info = {"provider": answer.provider, "attempts": answer.attempts, "tokens": answer.tokens, "triggers": verdict.triggers}
             if answer.claims:

@@ -18,6 +18,7 @@ from typing import Any, Mapping
 
 import httpx
 
+from .extract import _backlog_fact, _criteria
 from .question import find_students, same_person
 from .types import Claim, Criterion, Fact, Target
 from .vocabulary import Vocabulary, load_vocabulary
@@ -118,10 +119,14 @@ def _number_in_text(value: Any, text: str) -> bool:
     except (TypeError, ValueError):
         return False
     numbers = {m.group(0) for m in re.finditer(r"(?<![\w.])\d+(?:\.\d+)?", text)}
-    if any(form in numbers for form in _number_forms(number)):
-        return True
-    # zero is often written as a word ("no active backlogs", "zero", "nil")
-    return number == 0 and bool(re.search(r"\b(no|zero|nil|none|cleared all|without)\b", text, re.I))
+    return any(form in numbers for form in _number_forms(number))
+
+
+def _is_zero(value: Any) -> bool:
+    try:
+        return float(value) == 0
+    except (TypeError, ValueError):
+        return False
 
 
 def _word_in_text(value: Any, text: str) -> bool:
@@ -138,9 +143,13 @@ def ground(raw: Mapping[str, Any], text: str, all_ids: set[str], vocab: Vocabula
     claim.issuer = raw.get("issuer") if raw.get("issuer") in ISSUERS else "unknown"
 
     student = raw.get("student")
-    if student and any(same_person(student, name) for name in find_students(text) + [student] if _word_in_text(str(student).split()[0], text)):
+    if student and all(_word_in_text(token.strip("."), text) for token in str(student).split() if len(token.strip(".")) > 1):
         names = [n for n in find_students(text) if same_person(n, student)]
         claim.student = names[0] if names else str(student)
+    if claim.issuer == "official" and not vocab.cue("official_issuer", text):
+        claim.issuer = "unknown"
+    if claim.kind == "correction" and not vocab.cue("correction", text):
+        claim.kind = "student_record"
     drive = raw.get("drive")
     claim.drive = str(drive) if drive and _word_in_text(drive, text) else None
 
@@ -155,6 +164,10 @@ def ground(raw: Mapping[str, Any], text: str, all_ids: set[str], vocab: Vocabula
             if not all(_word_in_text(v, text) for v in values) and name != "existing_offer":
                 return None
             claim.criteria.append(Criterion(name, op, values if op in ("in", "not_in") else str(value), claim.doc_id))
+        elif name == "active_backlogs" and _is_zero(value):
+            if not any(c.field == name and c.value == 0 for c in _criteria(text, vocab, claim.doc_id)[0]):
+                return None
+            claim.criteria.append(Criterion(name, op, 0.0, claim.doc_id))
         else:
             if not _number_in_text(value, text):
                 return None
@@ -169,6 +182,11 @@ def ground(raw: Mapping[str, Any], text: str, all_ids: set[str], vocab: Vocabula
             if name != "existing_offer" and not _word_in_text(value, text):
                 return None
             claim.facts.append(Fact(name, str(value), claim.doc_id))
+        elif name == "active_backlogs" and _is_zero(value):
+            fact = _backlog_fact(text, spec, claim.doc_id)
+            if fact is None or fact.value != 0:
+                return None
+            claim.facts.append(Fact(name, 0.0, claim.doc_id))
         else:
             if not _number_in_text(value, text):
                 return None

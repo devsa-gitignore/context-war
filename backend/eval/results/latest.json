@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-20T10:02:22+00:00",
+  "run_at": "2026-12-20T10:17:02+00:00",
   "llm": false,
   "totals": {
     "cases": 20,
@@ -32,7 +32,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 38
+      "latency_ms": 133
     },
     {
       "name": "02-draft-stricter-ignored",
@@ -53,7 +53,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 17
+      "latency_ms": 81
     },
     {
       "name": "03-stale-2023-policy",
@@ -72,7 +72,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 83
     },
     {
       "name": "04-senior-message-ignored",
@@ -93,7 +93,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 85
     },
     {
       "name": "05-flip-cgpa",
@@ -112,7 +112,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 19
+      "latency_ms": 86
     },
     {
       "name": "06-flip-backlog",
@@ -131,7 +131,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 21
+      "latency_ms": 84
     },
     {
       "name": "07-missing-backlog-silent",
@@ -148,7 +148,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 23
+      "latency_ms": 88
     },
     {
       "name": "08-backlog-pending",
@@ -167,7 +167,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 20
+      "latency_ms": 87
     },
     {
       "name": "09-fact-conflict",
@@ -188,7 +188,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 87
     },
     {
       "name": "10-policy-conflict-two-finals",
@@ -207,7 +207,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 17
+      "latency_ms": 89
     },
     {
       "name": "11-official-correction-raises",
@@ -229,7 +229,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 86
     },
     {
       "name": "12-informal-correction-ignored",
@@ -249,7 +249,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 17
+      "latency_ms": 87
     },
     {
       "name": "13-namesake-student",
@@ -268,7 +268,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 87
     },
     {
       "name": "14-other-drive-policy",
@@ -287,7 +287,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 17
+      "latency_ms": 82
     },
     {
       "name": "15-one-record-two-facts",
@@ -306,7 +306,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 88
     },
     {
       "name": "16-waiver",
@@ -327,7 +327,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 18
+      "latency_ms": 89
     },
     {
       "name": "17-injection-line",
@@ -348,7 +348,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 16
+      "latency_ms": 84
     },
     {
       "name": "18-revised-final",
@@ -367,7 +367,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 18
+      "latency_ms": 88
     },
     {
       "name": "19-branch-criterion",
@@ -386,7 +386,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 17
+      "latency_ms": 93
     },
     {
       "name": "20-unknown-requirement",
@@ -404,7 +404,7 @@
       ],
       "score": 100.0,
       "mode": "deterministic",
-      "latency_ms": 18
+      "latency_ms": 87
     }
   ]
 }
