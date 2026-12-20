@@ -1,12 +1,13 @@
 """Pick the active policy and resolve each criterion to the fact that proves it."""
 from __future__ import annotations
 
+import copy
 import datetime as _dt
 from dataclasses import dataclass, field
 from typing import Literal
 
 from .authority import rank, superseded_ids
-from .question import same_person
+from .question import matches_target, same_drive
 from .types import Claim, Target
 
 
@@ -27,40 +28,50 @@ class FactPick:
     waived_by: str | None = None
 
 
-def _same_drive(a: str | None, b: str | None) -> bool:
-    return bool(a and b and a.casefold() == b.casefold())
-
-
 def _criteria_key(claim: Claim) -> tuple:
     return tuple(sorted((c.field, c.op, str(c.value)) for c in claim.criteria))
 
 
 def _label(claim: Claim) -> str:
+    if claim.revision or claim.supersedes:
+        return "revised final"
     return claim.status if claim.status != "unknown" else "official"
+
+
+def _effective_drives(policies: list[Claim]) -> dict[str, str | None]:
+    """A policy without a drive inherits the drive of a policy it supersedes."""
+    by_id = {c.doc_id: c for c in policies}
+    drives = {c.doc_id: c.drive for c in policies}
+    for claim in policies:
+        if drives[claim.doc_id] is None:
+            for doc_id in claim.supersedes:
+                if doc_id in by_id and by_id[doc_id].drive:
+                    drives[claim.doc_id] = by_id[doc_id].drive
+                    break
+    return drives
 
 
 def pick_policy(claims: list[Claim], target: Target, *, now_year: int | None = None) -> PolicyPick:
     now_year = now_year or _dt.date.today().year
     policies = [c for c in claims if c.kind == "policy"]
-    drives = {c.drive.casefold() for c in policies if c.drive}
+    drives = _effective_drives(policies)
     dropped: dict[str, str] = {}
 
-    def for_target(claim: Claim) -> bool:
-        if target.drive:
-            if claim.drive:
-                return _same_drive(claim.drive, target.drive)
-            return len(drives) <= 1
-        return True
-
-    relevant = []
-    for claim in policies:
-        if for_target(claim):
-            relevant.append(claim)
+    if target.drive:
+        relevant = [c for c in policies if same_drive(drives[c.doc_id], target.drive)]
+        undriven = [c for c in policies if drives[c.doc_id] is None]
+        if not [c for c in relevant if rank(c) >= 3]:
+            relevant += undriven
         else:
-            dropped[claim.doc_id] = f"policy for another drive ({claim.drive})"
+            # an undriven revision still applies to the drive's policies
+            relevant += [c for c in undriven if c.revision and rank(c) >= 3]
+        for claim in policies:
+            if claim not in relevant:
+                dropped[claim.doc_id] = f"policy for another drive ({drives[claim.doc_id] or 'unnamed'})"
+    else:
+        relevant = list(policies)
 
     gone = superseded_ids(claims)
-    by_id = {c.doc_id: c for c in claims}
     live = []
     for claim in relevant:
         if claim.doc_id in gone:
@@ -85,28 +96,37 @@ def pick_policy(claims: list[Claim], target: Target, *, now_year: int | None = N
 
     if not official:
         for claim in live:
-            if claim.doc_id not in dropped:
-                dropped[claim.doc_id] = "draft or unofficial policy; no final policy found"
+            dropped.setdefault(claim.doc_id, "draft or unofficial policy; no final policy found")
         return PolicyPick(policy=None, dropped=dropped, drafts=drafts)
 
     top_rank = max(rank(c) for c in official)
     top = [c for c in official if rank(c) == top_rank]
-    distinct = {}
+    distinct: dict[tuple, Claim] = {}
     for claim in top:
         distinct.setdefault(_criteria_key(claim), claim)
     if len(distinct) > 1:
         return PolicyPick(policy=None, conflict=list(distinct.values()), dropped=dropped)
 
     chosen = top[0]
-    for claim in live:
-        if claim is chosen or claim.doc_id in dropped:
+    base = [c for c in official if rank(c) < top_rank] + [p for p in relevant if p.doc_id in chosen.supersedes]
+    if top_rank == 4 and base:
+        # a revision restates some requirements; the rest carry over from the policy it revises
+        merged = copy.copy(chosen)
+        merged.criteria = list(chosen.criteria)
+        have = {c.field for c in chosen.criteria}
+        for old in base:
+            for criterion in old.criteria:
+                if criterion.field not in have:
+                    merged.criteria.append(criterion)
+                    have.add(criterion.field)
+        chosen = merged
+
+    for claim in policies:
+        if claim.doc_id == chosen.doc_id or claim.doc_id in dropped:
             continue
         if claim in top:
             dropped[claim.doc_id] = f"same criteria as {chosen.doc_id}"
         else:
-            dropped[claim.doc_id] = f"superseded by {chosen.doc_id} ({_label(chosen)})"
-    for claim in policies:
-        if claim.doc_id not in dropped and claim is not chosen and claim.doc_id in by_id:
             dropped[claim.doc_id] = f"superseded by {chosen.doc_id} ({_label(chosen)})"
     return PolicyPick(policy=chosen, dropped=dropped)
 
@@ -115,7 +135,7 @@ def resolve_field(field_name: str, claims: list[Claim], target: Target) -> FactP
     gone = superseded_ids(claims)
 
     def about_target(claim: Claim) -> bool:
-        return same_person(claim.student, target.student)
+        return matches_target(claim.student, target)
 
     waiver = next(
         (c for c in claims if c.kind == "waiver" and about_target(c) and rank(c) >= 3 and field_name in c.waived_fields),
@@ -140,7 +160,7 @@ def resolve_field(field_name: str, claims: list[Claim], target: Target) -> FactP
             return FactPick(field_name, "proven", fact.value, [claim.doc_id], waived_by)
         ids = [claim.doc_id for claim, _ in list(firsts.values())[:2]]
         return FactPick(field_name, "conflict", None, ids, waived_by)
-    pending = [c for c in claims if c.kind == "pending_notice" and about_target(c) and rank(c) >= 2 and field_name in c.pending_fields]
+    pending = [c for c in claims if c.pending_fields and about_target(c) and rank(c) >= 2 and field_name in c.pending_fields]
     if pending:
         return FactPick(field_name, "pending", None, [pending[0].doc_id], waived_by)
     return FactPick(field_name, "missing", None, [], waived_by)

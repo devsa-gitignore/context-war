@@ -12,7 +12,7 @@ class SpecDocument(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: str = Field(min_length=1, max_length=40)
-    text: str = Field(default="", max_length=4000)
+    text: str = ""
 
     @field_validator("id", mode="before")
     @classmethod
@@ -22,14 +22,14 @@ class SpecDocument(BaseModel):
     @field_validator("text", mode="before")
     @classmethod
     def _text_as_string(cls, value: Any) -> str:
-        return "" if value is None else str(value)
+        return ("" if value is None else str(value))[:4000]
 
 
 class CaseRequest(BaseModel):
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 
     case_id: str = ""
-    question: str = Field(default="", max_length=2000)
+    question: str = ""
     documents: list[SpecDocument] = Field(
         min_length=1, max_length=60, validation_alias=AliasChoices("documents", "docs")
     )
@@ -38,6 +38,11 @@ class CaseRequest(BaseModel):
     @classmethod
     def _case_id_as_string(cls, value: Any) -> str:
         return "" if value is None else str(value)
+
+    @field_validator("question", mode="before")
+    @classmethod
+    def _question_as_string(cls, value: Any) -> str:
+        return ("" if value is None else str(value))[:2000]
 
     @field_validator("documents", mode="after")
     @classmethod

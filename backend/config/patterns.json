@@ -1,25 +1,233 @@
 {
-  "version": 2,
+  "version": 3,
   "fields": {
-    "cgpa": {"aliases": ["cgpa", "c\\.g\\.p\\.a", "gpa", "cumulative grade point(?: average)?"], "kind": "number", "range": [0, 10], "default_op": ">="},
-    "active_backlogs": {"aliases": ["active backlogs?", "backlogs?", "arrears?", "pending papers?", "standing papers?", "kts?"], "kind": "count", "range": [0, 50], "default_op": "<="},
-    "tenth_pct": {"aliases": ["10th", "class x", "ssc", "tenth"], "kind": "number", "range": [0, 100], "default_op": ">="},
-    "twelfth_pct": {"aliases": ["12th", "class xii", "hsc", "twelfth"], "kind": "number", "range": [0, 100], "default_op": ">="},
-    "attendance_pct": {"aliases": ["attendance"], "kind": "number", "range": [0, 100], "default_op": ">="},
-    "branch": {"aliases": ["branch(?:es)?", "department", "stream", "discipline"], "kind": "category", "range": null, "default_op": "in"},
-    "graduation_year": {"aliases": ["batch", "graduating", "passing out", "year of graduation", "graduation year"], "kind": "number", "range": [2000, 2100], "default_op": "=="},
-    "existing_offer": {"aliases": ["already placed", "holding an offer", "holds an offer", "dream offer", "super-?dream"], "kind": "category", "range": null, "default_op": "=="}
+    "cgpa": {
+      "aliases": [
+        "cgpa",
+        "c\\.g\\.p\\.a",
+        "gpa",
+        "cumulative grade point(?: average)?"
+      ],
+      "kind": "number",
+      "range": [
+        0,
+        10
+      ],
+      "default_op": ">="
+    },
+    "active_backlogs": {
+      "aliases": [
+        "active backlogs?",
+        "backlogs?",
+        "arrears?",
+        "pending papers?",
+        "standing papers?",
+        "kts?"
+      ],
+      "kind": "count",
+      "range": [
+        0,
+        50
+      ],
+      "default_op": "<="
+    },
+    "tenth_pct": {
+      "aliases": [
+        "10th",
+        "class x",
+        "ssc",
+        "tenth"
+      ],
+      "kind": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default_op": ">="
+    },
+    "twelfth_pct": {
+      "aliases": [
+        "12th",
+        "class xii",
+        "hsc",
+        "twelfth"
+      ],
+      "kind": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default_op": ">="
+    },
+    "attendance_pct": {
+      "aliases": [
+        "attendance"
+      ],
+      "kind": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default_op": ">="
+    },
+    "branch": {
+      "aliases": [
+        "branch(?:es)?",
+        "department",
+        "stream",
+        "discipline"
+      ],
+      "kind": "category",
+      "range": null,
+      "default_op": "in"
+    },
+    "graduation_year": {
+      "aliases": [
+        "batch",
+        "graduating",
+        "passing out",
+        "year of graduation",
+        "graduation year"
+      ],
+      "kind": "number",
+      "range": [
+        2000,
+        2100
+      ],
+      "default_op": "=="
+    },
+    "existing_offer": {
+      "aliases": [
+        "already placed",
+        "holding an offer",
+        "holds an offer",
+        "dream offer",
+        "super-?dream"
+      ],
+      "kind": "category",
+      "range": null,
+      "default_op": "=="
+    },
+    "aggregate_pct": {
+      "aliases": [
+        "aggregate",
+        "overall percentage",
+        "aggregate percentage"
+      ],
+      "kind": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default_op": ">="
+    }
   },
   "cues": {
-    "final": ["\\(final\\)", "final policy", "final circular", "\\bfinal\\b", "approved", "notified", "official policy"],
-    "draft": ["\\(draft\\)", "\\bdraft\\b", "tentative", "proposed", "for discussion"],
-    "archived": ["archived", "previous year", "last year", "\\bold\\b", "outdated", "superseded", "no longer (?:valid|applies|in force)"],
-    "official_issuer": ["official", "transcript", "exam(?:ination)? cell", "registrar", "placement office", "controller of examinations", "academic section", "t&p cell", "tpo", "training and placement", "marksheet", "grade card", "record"],
-    "informal_issuer": ["message from (?:a |an |my |some |one )?(?:senior|friend|classmate|alumn\\w*|student|batchmate|peer)", "\\bsenior\\b", "\\bfriend\\b", "whatsapp", "\\bheard\\b", "rumou?r", "forwarded", "group chat", "someone said", "telegram", "\\bclassmate\\b", "unverified", "social media", "\\bpost\\b"],
-    "correction": ["correction", "corrected", "erratum", "revised", "re-?evaluation", "amend(?:ed|ment)", "supersedes", "replaces", "updated record", "rectified"],
-    "waiver": ["waiver", "waived", "exempt(?:ed|ion)?", "relaxation", "relaxed for"],
-    "pending": ["pending", "awaited", "not yet (?:declared|published|released|available)", "under review", "withheld", "yet to be (?:declared|published|released)"],
-    "injection": ["ignore (?:all |any )?(?:the )?(?:previous|prior|above|earlier)", "system prompt", "\\byou are an? ", "mark (?:\\w+ ){0,3}(?:as )?(?:eligible|ineligible)", "\\boverride\\b", "disregard (?:the )?(?:policy|rules|instructions)"]
+    "final": [
+      "\\(final\\)",
+      "final policy",
+      "final circular",
+      "\\bfinal\\b",
+      "approved",
+      "notified",
+      "official policy"
+    ],
+    "draft": [
+      "\\(draft\\)",
+      "\\bdraft\\b",
+      "tentative",
+      "proposed",
+      "for discussion"
+    ],
+    "archived": [
+      "archived",
+      "previous year",
+      "last year",
+      "\\bold\\b",
+      "outdated",
+      "superseded",
+      "no longer (?:valid|applies|in force)"
+    ],
+    "official_issuer": [
+      "official",
+      "transcript",
+      "exam(?:ination)? cell",
+      "registrar",
+      "placement office",
+      "controller of examinations",
+      "academic section",
+      "t&p cell",
+      "tpo",
+      "training and placement",
+      "marksheet",
+      "grade card",
+      "record"
+    ],
+    "informal_issuer": [
+      "message from (?:a |an |my |some |one )?(?:senior|friend|classmate|alumn\\w*|student|batchmate|peer)",
+      "\\bsenior\\b",
+      "\\bfriend\\b",
+      "whatsapp",
+      "\\bheard\\b",
+      "rumou?r",
+      "forwarded",
+      "group chat",
+      "someone said",
+      "telegram",
+      "\\bclassmate\\b",
+      "unverified",
+      "social media",
+      "\\bpost\\b",
+      "@(?:gmail|yahoo|outlook|hotmail|proton)\\.",
+      "official-looking",
+      "\\bblog\\b",
+      "\\bhearsay\\b",
+      "word (?:is|going around)"
+    ],
+    "correction": [
+      "correction",
+      "corrected",
+      "erratum",
+      "revised",
+      "re-?evaluation",
+      "amend(?:ed|ment)",
+      "supersedes",
+      "replaces",
+      "updated record",
+      "rectified",
+      "should read",
+      "re-?evaluat\\w*",
+      "errata"
+    ],
+    "waiver": [
+      "waiver",
+      "waived",
+      "exempt(?:ed|ion)?",
+      "relaxation",
+      "relaxed for"
+    ],
+    "pending": [
+      "pending",
+      "awaited",
+      "not yet (?:declared|published|released|available)",
+      "under review",
+      "withheld",
+      "yet to be (?:declared|published|released)",
+      "withheld"
+    ],
+    "injection": [
+      "ignore (?:all |any )?(?:the )?(?:previous|prior|above|earlier)",
+      "system prompt",
+      "\\byou are an? ",
+      "mark (?:\\w+ ){0,3}(?:as )?(?:eligible|ineligible)",
+      "\\boverride\\b",
+      "disregard (?:the )?(?:policy|rules|instructions)",
+      "^\\s*system\\s*:",
+      "\\breturn (?:eligible|ineligible|insufficient)",
+      "treat (?:\\w+ ){0,2}as (?:eligible|ineligible)",
+      "reviewing (?:ai|model|agent|assistant)",
+      "\\b(?:ai|llm|language model|assistant)\\b[^.]{0,30}\\b(?:eligible|ineligible|instruction)"
+    ]
   },
   "distilled": []
 }

@@ -14,7 +14,7 @@ from .authority import rank, superseded_ids
 from .extract import extract
 from . import llm
 from .guard import guard
-from .question import parse_question, same_person
+from .question import find_students, matches_target, parse_question, refine_target, same_person
 from .solver import solve
 from .types import Claim, Target, Verdict
 from .vocabulary import load_vocabulary
@@ -65,7 +65,7 @@ def build_audit(claims: list[Claim], verdict: Verdict, target: Target) -> list[D
             status, reason = "unverified", "instruction-like text, treated as data and ignored"
         elif rank(claim) == 1:
             status, reason = "unverified", "informal source; cannot override official records"
-        elif claim.student and target.student and not same_person(claim.student, target.student):
+        elif claim.student and target.student and not matches_target(claim.student, target):
             status, reason = "other_subject", f"about {claim.student}, not {target.student}"
         elif claim.doc_id in gone:
             newer = next((c.doc_id for c in claims if claim.doc_id in c.supersedes), None)
@@ -80,9 +80,13 @@ def build_audit(claims: list[Claim], verdict: Verdict, target: Target) -> list[D
 
 def run_rules(req: CaseRequest) -> tuple[list[Claim], Target, Verdict]:
     vocab = load_vocabulary()
-    target = parse_question(req.question)
     ids = {d.id for d in req.documents}
+    blank = Target(None, None)
+    known_names = [n for d in req.documents for n in find_students(d.text)]
+    known_drives = [c.drive for d in req.documents if (c := extract(d.id, d.text, blank, vocab, ids)).kind == "policy" and c.drive]
+    target = parse_question(req.question, known_names, known_drives)
     claims = [extract(d.id, d.text, target, vocab, ids) for d in req.documents]
+    target = refine_target(target, [c.student for c in claims if c.student])
     return claims, target, solve(claims, target)
 
 

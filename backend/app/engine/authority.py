@@ -1,7 +1,7 @@
 """Authority ranks and supersession links between records."""
 from __future__ import annotations
 
-from .question import same_person
+from .question import _tokens, same_person
 from .types import Claim
 
 
@@ -15,7 +15,7 @@ def rank(claim: Claim) -> int:
         return 2
     if claim.kind == "correction":
         return 4
-    if claim.kind == "policy" and claim.supersedes:
+    if claim.kind == "policy" and (claim.supersedes or claim.revision):
         return 4
     return 3
 
@@ -32,9 +32,12 @@ def superseded_ids(claims: list[Claim]) -> set[str]:
                 out.add(doc_id)
         if claim.kind == "correction" and not claim.supersedes:
             for other in claims:
-                if other is claim or other.kind not in ("student_record", "correction"):
+                if other is claim or other.kind != "student_record":
                     continue
                 if not same_person(other.student, claim.student) or rank(other) > rank(claim):
+                    continue
+                # a correction naming a full name does not reach records that only give a first name
+                if len(_tokens(claim.student or "")) > len(_tokens(other.student or "")):
                     continue
                 if any(f.field in claim.corrects_fields for f in other.facts):
                     out.add(other.doc_id)

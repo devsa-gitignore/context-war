@@ -106,7 +106,7 @@ def bind_target_name(text: str, target: Target) -> str | None:
     if not target.student:
         return None
     first = target.student.split()[0]
-    match = re.search(rf"\b{re.escape(first)}\b((?:[ ]{_PART}){{0,2}})", text, re.I)
+    match = re.search(rf"\b(?i:{re.escape(first)})\b((?:[ ]{_PART}){{0,2}})", text)
     if not match:
         return None
     name = first + match.group(1)

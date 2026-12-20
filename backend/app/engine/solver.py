@@ -59,6 +59,10 @@ def minimal_cover(picks: dict[str, FactPick], policy_id: str) -> list[str]:
 
 def _triggers(claims: list[Claim], policy: Claim | None, target: Target) -> list[str]:
     found: list[str] = []
+    if not target.student:
+        found.append("the question's student could not be identified")
+    if not target.drive:
+        found.append("the question's drive could not be identified")
     if policy and policy.unparsed:
         found.append(f"policy {policy.doc_id} has requirements the rules could not parse")
     for claim in claims:

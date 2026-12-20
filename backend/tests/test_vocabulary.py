@@ -5,7 +5,7 @@ def test_vocabulary_loads_all_fields():
     vocab = load_vocabulary()
     assert set(vocab.fields) == {
         "cgpa", "active_backlogs", "tenth_pct", "twelfth_pct",
-        "attendance_pct", "branch", "graduation_year", "existing_offer",
+        "attendance_pct", "branch", "graduation_year", "existing_offer", "aggregate_pct",
     }
     for name in ("final", "draft", "archived", "official_issuer", "informal_issuer",
                  "correction", "waiver", "pending", "injection"):
