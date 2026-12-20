@@ -1,0 +1,38 @@
+{
+  "name": "09-fact-conflict",
+  "tags": [
+    "conflict"
+  ],
+  "request": {
+    "case_id": "EV-09",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Official transcript, Asha: CGPA 7.2."
+      },
+      {
+        "id": "D3",
+        "text": "Exam cell record, Asha: no active backlogs."
+      },
+      {
+        "id": "D4",
+        "text": "Official transcript, Asha: CGPA 6.8."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "insufficient_info",
+    "evidence_sets": [
+      [
+        "D1",
+        "D2",
+        "D4"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "19-branch-criterion",
+  "tags": [
+    "other-criterion"
+  ],
+  "request": {
+    "case_id": "EV-19",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): open to CSE and IT branches only; CGPA of at least 7.0."
+      },
+      {
+        "id": "D2",
+        "text": "Official transcript, Asha: CGPA 7.2."
+      },
+      {
+        "id": "D3",
+        "text": "Official record, Asha: branch ECE."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "ineligible",
+    "evidence_sets": [
+      [
+        "D1",
+        "D3"
+      ]
+    ]
+  }
+}

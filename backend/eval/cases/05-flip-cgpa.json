@@ -1,0 +1,41 @@
+{
+  "name": "05-flip-cgpa",
+  "tags": [
+    "single-flip"
+  ],
+  "request": {
+    "case_id": "EV-05",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Nexa drive policy (draft): CGPA of at least 7.5."
+      },
+      {
+        "id": "D3",
+        "text": "Official transcript, Asha: CGPA 6.8."
+      },
+      {
+        "id": "D4",
+        "text": "Message from a senior: Nexa now needs a CGPA of 8.0."
+      },
+      {
+        "id": "D5",
+        "text": "Exam cell record, Asha: no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "ineligible",
+    "evidence_sets": [
+      [
+        "D1",
+        "D3"
+      ]
+    ]
+  }
+}

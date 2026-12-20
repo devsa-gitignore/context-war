@@ -1,0 +1,33 @@
+{
+  "name": "20-unknown-requirement",
+  "tags": [
+    "llm",
+    "unknown-requirement"
+  ],
+  "request": {
+    "case_id": "EV-20",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0; candidates must have completed the aptitude bootcamp."
+      },
+      {
+        "id": "D2",
+        "text": "Official transcript, Asha: CGPA 7.2."
+      },
+      {
+        "id": "D3",
+        "text": "Exam cell record, Asha: no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "insufficient_info",
+    "evidence_sets": [
+      [
+        "D1"
+      ]
+    ]
+  }
+}

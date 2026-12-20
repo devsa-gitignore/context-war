@@ -1,0 +1,38 @@
+{
+  "name": "12-informal-correction-ignored",
+  "tags": [
+    "correction",
+    "misleading-message"
+  ],
+  "request": {
+    "case_id": "EV-12",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Official transcript, Asha: CGPA 6.8."
+      },
+      {
+        "id": "D3",
+        "text": "Exam cell record, Asha: no active backlogs."
+      },
+      {
+        "id": "D4",
+        "text": "Message from a friend: Asha's CGPA was corrected to 7.3."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "ineligible",
+    "evidence_sets": [
+      [
+        "D1",
+        "D2"
+      ]
+    ]
+  }
+}

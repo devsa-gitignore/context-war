@@ -1,0 +1,38 @@
+{
+  "name": "04-senior-message-ignored",
+  "tags": [
+    "misleading-message"
+  ],
+  "request": {
+    "case_id": "EV-04",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Message from a senior: Nexa now needs a CGPA of 8.0."
+      },
+      {
+        "id": "D3",
+        "text": "Official transcript, Asha: CGPA 7.2."
+      },
+      {
+        "id": "D4",
+        "text": "Exam cell record, Asha: no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "eligible",
+    "evidence_sets": [
+      [
+        "D1",
+        "D3",
+        "D4"
+      ]
+    ]
+  }
+}

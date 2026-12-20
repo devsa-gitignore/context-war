@@ -1,0 +1,37 @@
+{
+  "name": "13-namesake-student",
+  "tags": [
+    "wrong-student"
+  ],
+  "request": {
+    "case_id": "EV-13",
+    "question": "Does Asha Kapoor qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Official transcript, Asha Rao: CGPA 9.0."
+      },
+      {
+        "id": "D3",
+        "text": "Official transcript, Asha Kapoor: CGPA 6.5."
+      },
+      {
+        "id": "D4",
+        "text": "Exam cell record, Asha Kapoor: no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "ineligible",
+    "evidence_sets": [
+      [
+        "D1",
+        "D3"
+      ]
+    ]
+  }
+}

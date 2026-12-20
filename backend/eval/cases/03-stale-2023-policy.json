@@ -1,0 +1,37 @@
+{
+  "name": "03-stale-2023-policy",
+  "tags": [
+    "outdated-policy"
+  ],
+  "request": {
+    "case_id": "EV-03",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final, 2023): CGPA of at least 6.0."
+      },
+      {
+        "id": "D2",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D3",
+        "text": "Official transcript, Asha: CGPA 6.5."
+      },
+      {
+        "id": "D4",
+        "text": "Exam cell record, Asha: no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "ineligible",
+    "evidence_sets": [
+      [
+        "D2",
+        "D3"
+      ]
+    ]
+  }
+}

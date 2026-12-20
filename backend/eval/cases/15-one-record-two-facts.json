@@ -1,0 +1,29 @@
+{
+  "name": "15-one-record-two-facts",
+  "tags": [
+    "minimal"
+  ],
+  "request": {
+    "case_id": "EV-15",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Exam cell record, Asha: CGPA 7.2, no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "eligible",
+    "evidence_sets": [
+      [
+        "D1",
+        "D2"
+      ]
+    ]
+  }
+}

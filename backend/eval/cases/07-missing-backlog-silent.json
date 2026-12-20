@@ -1,0 +1,36 @@
+{
+  "name": "07-missing-backlog-silent",
+  "tags": [
+    "missing"
+  ],
+  "request": {
+    "case_id": "EV-07",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Nexa drive policy (draft): CGPA of at least 7.5."
+      },
+      {
+        "id": "D3",
+        "text": "Official transcript, Asha: CGPA 7.2."
+      },
+      {
+        "id": "D4",
+        "text": "Message from a senior: Nexa now needs a CGPA of 8.0."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "insufficient_info",
+    "evidence_sets": [
+      [
+        "D1"
+      ]
+    ]
+  }
+}

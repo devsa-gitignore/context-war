@@ -1,0 +1,1 @@
+{"run_at": "2026-12-20T10:02:22+00:00", "llm": false, "cases": 20, "decision_acc": 1.0, "mean_score": 100.0, "local_resolution": 1.0, "by_mode": {"deterministic": 20, "llm_assisted": 0, "fallback": 0}}

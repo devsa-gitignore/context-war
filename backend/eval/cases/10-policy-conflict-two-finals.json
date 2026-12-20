@@ -1,0 +1,37 @@
+{
+  "name": "10-policy-conflict-two-finals",
+  "tags": [
+    "conflict"
+  ],
+  "request": {
+    "case_id": "EV-10",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D2",
+        "text": "Nexa drive policy (final): CGPA of at least 7.5 and zero active backlogs."
+      },
+      {
+        "id": "D3",
+        "text": "Official transcript, Asha: CGPA 7.2."
+      },
+      {
+        "id": "D4",
+        "text": "Exam cell record, Asha: no active backlogs."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "insufficient_info",
+    "evidence_sets": [
+      [
+        "D1",
+        "D2"
+      ]
+    ]
+  }
+}
